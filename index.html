@@ -7,105 +7,85 @@
     <script src="https://telegram.org"></script>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             text-align: center;
-            background-color: #f4f4f9;
+            background-color: var(--tg-theme-bg-color, #f4f4f9);
+            color: var(--tg-theme-text-color, #222);
             margin: 0;
-            padding: 20px;
+            padding: 16px;
         }
-        h2 { color: #333; }
-        #status {
-            margin-bottom: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #0088cc;
+        .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+        .tab-btn {
+            padding: 10px 18px; border: none; border-radius: 10px;
+            background: #e2e8f0; color: #1e293b; font-weight: 700; cursor: pointer;
         }
-        svg {
-            width: 100%;
-            max-width: 500px;
-            border: 2px solid #ccc;
-            background: #fff;
-            border-radius: 10px;
-        }
-        .room {
-            fill: #e0e7ff;
-            stroke: #4f46e5;
-            stroke-width: 2;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-        .room:hover { fill: #c7d2fe; }
-        /* Стиль для подсвеченного кабинета */
-        .highlight {
-            fill: #22c55e !important;
-            stroke: #15803d !important;
-            stroke-width: 4;
-        }
-        text {
-            font-size: 14px;
-            font-weight: bold;
-            fill: #1e1b4b;
-            pointer-events: none;
-        }
+        .tab-btn.active { background: #4f46e5; color: #fff; }
+        #status { margin-bottom: 14px; font-size: 15px; font-weight: 600; color: #4f46e5; }
+        .floor-map { display: none; width: 100%; max-width: 480px; border: 2px solid #cbd5e1; background: #fff; border-radius: 12px; }
+        .floor-map.active { display: inline-block; }
+        .room { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 2; cursor: pointer; transition: 0.25s; }
+        .highlight { fill: #22c55e !important; stroke: #15803d !important; stroke-width: 4; }
+        text { font-size: 14px; font-weight: bold; fill: #1e1b4b; pointer-events: none; }
     </style>
 </head>
 <body>
+    <h3>🗺 План школы</h3>
+    <div class="tabs">
+        <button class="tab-btn active" id="btn-floor-1" onclick="showFloor(1)">1 этаж</button>
+        <button class="tab-btn" id="btn-floor-2" onclick="showFloor(2)">2 этаж</button>
+        <button class="tab-btn" id="btn-floor-3" onclick="showFloor(3)">3 этаж</button>
+    </div>
+    <div id="status">Выберите этаж или кабинет</div>
 
-    <h2>🗺 План школы (Пример)</h2>
-    <div id="status">Нажмите на кабинет или откройте его из бота</div>
+    <svg id="floor-1" class="floor-map active" viewBox="0 0 400 200">
+        <rect id="room-101" class="room" x="30" y="30" width="120" height="80" onclick="selectRoom('101')" />
+        <text x="60" y="75">Каб. 101</text>
+        <text x="145" y="160" fill="#94a3b8">1 ЭТАЖ (Ждёт схему)</text>
+    </svg>
 
-    <!-- Схема этажа (SVG) -->
-    <svg viewBox="0 0 400 250">
-        <!-- Коридор -->
-        <rect x="20" y="100" width="360" height="50" fill="#f1f5f9" />
-        <text x="170" y="130" fill="#94a3b8">КОРИДОР</text>
+    <svg id="floor-2" class="floor-map" viewBox="0 0 400 200">
+        <rect id="room-205" class="room" x="140" y="30" width="120" height="80" onclick="selectRoom('205')" />
+        <text x="170" y="75">Каб. 205</text>
+        <text x="145" y="160" fill="#94a3b8">2 ЭТАЖ (Ждёт схему)</text>
+    </svg>
 
-        <!-- Кабинет 101 -->
-        <rect id="room-101" class="room" x="20" y="20" width="110" height="80" onclick="selectRoom('101')" />
-        <text x="55" y="65">Каб. 101</text>
-
-        <!-- Кабинет 205 -->
-        <rect id="room-205" class="room" x="145" y="20" width="110" height="80" onclick="selectRoom('205')" />
-        <text x="180" y="65">Каб. 205</text>
-
-        <!-- Кабинет 312 -->
-        <rect id="room-312" class="room" x="270" y="20" width="110" height="80" onclick="selectRoom('312')" />
-        <text x="305" y="65">Каб. 312</text>
-
-        <!-- Вход / Лестница -->
-        <rect x="20" y="150" width="360" height="80" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
-        <text x="145" y="195">ВХОД И ЛЕСТНИЦА</text>
+    <svg id="floor-3" class="floor-map" viewBox="0 0 400 200">
+        <rect id="room-312" class="room" x="250" y="30" width="120" height="80" onclick="selectRoom('312')" />
+        <text x="280" y="75">Каб. 312</text>
+        <text x="145" y="160" fill="#94a3b8">3 ЭТАЖ (Ждёт схему)</text>
     </svg>
 
     <script>
-        // Сообщаем Telegram, что приложение готово
         const tg = window.Telegram.WebApp;
         tg.ready();
-        tg.expand(); // Раскрываем на весь экран
+        tg.expand();
 
-        // Функция подсветки кабинета
+        function showFloor(floorNum) {
+            document.querySelectorAll('.floor-map').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const map = document.getElementById('floor-' + floorNum);
+            const btn = document.getElementById('btn-floor-' + floorNum);
+            if (map) map.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
         function selectRoom(roomNum) {
-            // Убираем подсветку со всех кабинетов
             document.querySelectorAll('.room').forEach(r => r.classList.remove('highlight'));
+            const floorDigit = parseInt(roomNum.charAt(0));
+            if ([1, 2, 3].includes(floorDigit)) showFloor(floorDigit);
 
-            // Ищем нужный кабинет по ID
             const target = document.getElementById('room-' + roomNum);
             const statusText = document.getElementById('status');
-
             if (target) {
                 target.classList.add('highlight');
-                statusText.innerText = "📍 Выбран кабинет №" + roomNum;
+                statusText.innerText = "📍 Кабинет №" + roomNum + " (" + floorDigit + " этаж)";
             } else {
-                statusText.innerText = "Кабинет №" + roomNum + " пока не нанесен на схему";
+                statusText.innerText = "Кабинет №" + roomNum + " (" + floorDigit + " этаж) — скоро на карте";
             }
         }
 
-        // Читаем номер кабинета из ссылки (например, ?room=205)
-        const urlParams = new URLSearchParams(window.location.search);
-        const roomFromBot = urlParams.get('room');
-        if (roomFromBot) {
-            selectRoom(roomFromBot);
-        }
+        const roomFromBot = new URLSearchParams(window.location.search).get('room');
+        if (roomFromBot) selectRoom(roomFromBot);
     </script>
 </body>
 </html>
