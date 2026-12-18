@@ -21,7 +21,7 @@
         }
         .tab-btn.active { background: #4f46e5; color: #fff; }
         #status { margin-bottom: 14px; font-size: 15px; font-weight: 600; color: #4f46e5; }
-        .floor-map { display: none; width: 100%; max-width: 720px; border: 2px solid #cbd5e1; background: #fff; border-radius: 12px; }
+        .floor-map { display: none; width: 100%; max-width: 720px; border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 12px; }
         .floor-map.active { display: inline-block; }
         .room { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 2; cursor: pointer; transition: 0.25s; }
         .highlight { fill: #22c55e !important; stroke: #15803d !important; stroke-width: 4; }
@@ -37,33 +37,47 @@
     </div>
     <div id="status">Выберите этаж или кабинет</div>
 
-    <svg id="floor-1" class="floor-map active" viewBox="0 0 800 640" style="background: #f8fafc;">
-        <path d="M230 490 H365 V60 H720 V115 H420 V490 H560 V525 H760 V570 H550 V615 H230 Z"
-              fill="#e2e8f0" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+    <svg id="floor-1" class="floor-map active" viewBox="0 0 800 640">
+        <path d="M230 490 H365 V60 H720 V115 H420 V490 H560 V525 H760 V570 H550 V615 H230 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
         <rect x="130" y="505" width="100" height="90" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
         <path d="M145 535 H215 M145 545 H215 M145 555 H215" stroke="#d97706" stroke-width="2"/>
         <text x="180" y="578" style="font-size:13px; fill:#92400e;" text-anchor="middle">Лестница</text>
-
         <rect x="450" y="115" width="90" height="85" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
         <path d="M465 140 H525 M465 150 H525 M465 160 H525" stroke="#d97706" stroke-width="2"/>
         <text x="495" y="185" style="font-size:13px; fill:#92400e;" text-anchor="middle">Лестница</text>
-
         <rect x="705" y="440" width="75" height="85" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
         <path d="M720 465 H765 M720 475 H765 M720 485 H765" stroke="#d97706" stroke-width="2"/>
         <text x="742" y="510" style="font-size:12px; fill:#92400e;" text-anchor="middle">Лестница</text>
-
         <text x="390" y="555" style="font-size:22px; fill:#1e293b;" text-anchor="middle">ФОЙЕ</text>
         <rect x="330" y="608" width="120" height="10" rx="3" fill="#10b981"/>
         <text x="390" y="600" style="font-size:14px; fill:#059669;" text-anchor="middle">▲ ГЛАВНЫЙ ВХОД</text>
     </svg>
 
-    <svg id="floor-2" class="floor-map" viewBox="0 0 400 200">
-        <rect id="room-205" class="room" x="140" y="30" width="120" height="80" onclick="selectRoom('205')" />
-        <text x="170" y="75">Каб. 205</text>
-        <text x="145" y="160" fill="#94a3b8">2 ЭТАЖ (Ждёт схему)</text>
+    <svg id="floor-2" class="floor-map" viewBox="0 0 800 640">
+        <rect x="230" y="510" width="530" height="50" fill="#e2e8f0" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="230" y="70" width="165" height="190" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="312" y="160" style="font-size:17px; fill:#1e1b4b;" text-anchor="middle">АКТОВЫЙ</text>
+        <text x="312" y="182" style="font-size:17px; fill:#1e1b4b;" text-anchor="middle">ЗАЛ</text>
+        <rect x="230" y="260" width="165" height="250" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="312" y="380" style="font-size:17px; fill:#1e3a8a;" text-anchor="middle">СПОРТЗАЛ</text>
+        <rect x="395" y="280" width="120" height="90" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+        <text x="455" y="330" style="font-size:14px; fill:#831843;" text-anchor="middle">МУЗЕЙ</text>
+        <rect x="395" y="370" width="120" height="140" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="455" y="445" style="font-size:14px; fill:#4c1d95;" text-anchor="middle">УЧИТЕЛЬСКАЯ</text>
+        <rect x="255" y="560" width="260" height="75" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="385" y="603" style="font-size:17px; fill:#14532d;" text-anchor="middle">СТОЛОВАЯ</text>
+        <rect x="130" y="505" width="100" height="90" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <path d="M145 535 H215 M145 545 H215 M145 555 H215" stroke="#d97706" stroke-width="2"/>
+        <text x="180" y="578" style="font-size:13px; fill:#92400e;" text-anchor="middle">Лестница</text>
+        <rect x="450" y="115" width="90" height="85" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <path d="M465 140 H525 M465 150 H525 M465 160 H525" stroke="#d97706" stroke-width="2"/>
+        <text x="495" y="185" style="font-size:13px; fill:#92400e;" text-anchor="middle">Лестница</text>
+        <rect x="705" y="440" width="75" height="85" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <path d="M720 465 H765 M720 475 H765 M720 485 H765" stroke="#d97706" stroke-width="2"/>
+        <text x="742" y="510" style="font-size:12px; fill:#92400e;" text-anchor="middle">Лестница</text>
     </svg>
 
-    <svg id="floor-3" class="floor-map" viewBox="0 0 400 200">
+    <svg id="floor-3" class="floor-map" viewBox="0 0 400 200" style="background: #fff;">
         <rect id="room-312" class="room" x="250" y="30" width="120" height="80" onclick="selectRoom('312')" />
         <text x="280" y="75">Каб. 312</text>
         <text x="145" y="160" fill="#94a3b8">3 ЭТАЖ (Ждёт схему)</text>
