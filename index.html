@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта школы</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 { color: #333; }
+        #status {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #0088cc;
+        }
+        svg {
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid #ccc;
+            background: #fff;
+            border-radius: 10px;
+        }
+        .room {
+            fill: #e0e7ff;
+            stroke: #4f46e5;
+            stroke-width: 2;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .room:hover { fill: #c7d2fe; }
+        /* Стиль для подсвеченного кабинета */
+        .highlight {
+            fill: #22c55e !important;
+            stroke: #15803d !important;
+            stroke-width: 4;
+        }
+        text {
+            font-size: 14px;
+            font-weight: bold;
+            fill: #1e1b4b;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🗺 План школы (Пример)</h2>
+    <div id="status">Нажмите на кабинет или откройте его из бота</div>
+
+    <!-- Схема этажа (SVG) -->
+    <svg viewBox="0 0 400 250">
+        <!-- Коридор -->
+        <rect x="20" y="100" width="360" height="50" fill="#f1f5f9" />
+        <text x="170" y="130" fill="#94a3b8">КОРИДОР</text>
+
+        <!-- Кабинет 101 -->
+        <rect id="room-101" class="room" x="20" y="20" width="110" height="80" onclick="selectRoom('101')" />
+        <text x="55" y="65">Каб. 101</text>
+
+        <!-- Кабинет 205 -->
+        <rect id="room-205" class="room" x="145" y="20" width="110" height="80" onclick="selectRoom('205')" />
+        <text x="180" y="65">Каб. 205</text>
+
+        <!-- Кабинет 312 -->
+        <rect id="room-312" class="room" x="270" y="20" width="110" height="80" onclick="selectRoom('312')" />
+        <text x="305" y="65">Каб. 312</text>
+
+        <!-- Вход / Лестница -->
+        <rect x="20" y="150" width="360" height="80" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+        <text x="145" y="195">ВХОД И ЛЕСТНИЦА</text>
+    </svg>
+
+    <script>
+        // Сообщаем Telegram, что приложение готово
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Раскрываем на весь экран
+
+        // Функция подсветки кабинета
+        function selectRoom(roomNum) {
+            // Убираем подсветку со всех кабинетов
+            document.querySelectorAll('.room').forEach(r => r.classList.remove('highlight'));
+
+            // Ищем нужный кабинет по ID
+            const target = document.getElementById('room-' + roomNum);
+            const statusText = document.getElementById('status');
+
+            if (target) {
+                target.classList.add('highlight');
+                statusText.innerText = "📍 Выбран кабинет №" + roomNum;
+            } else {
+                statusText.innerText = "Кабинет №" + roomNum + " пока не нанесен на схему";
+            }
+        }
+
+        // Читаем номер кабинета из ссылки (например, ?room=205)
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomFromBot = urlParams.get('room');
+        if (roomFromBot) {
+            selectRoom(roomFromBot);
+        }
+    </script>
+</body>
+</html>
